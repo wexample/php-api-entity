@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace Wexample\PhpApiEntity\Tests\Unit;
 
-use GuzzleHttp\Client as GuzzleClient;
-use GuzzleHttp\Handler\MockHandler;
-use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
+use Wexample\PhpApi\Class\MockTransport;
 use Wexample\PhpApiEntity\Common\ApiEntityStub;
 use Wexample\PhpApiEntity\Exceptions\ApiEnvelopeException;
 use Wexample\PhpApiEntity\Exceptions\ApiSchemaException;
@@ -109,10 +107,7 @@ class AbstractApiRepositoryTest extends TestCase
     {
         return new DemoClient(
             'https://remote.test',
-            httpClient: new GuzzleClient([
-                'base_uri' => 'https://remote.test/',
-                'handler' => HandlerStack::create(new MockHandler($queue)),
-            ]),
+            httpClient: new MockTransport($queue),
         );
     }
 

@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Wexample\PhpApiEntity\Common;
 
-use GuzzleHttp\ClientInterface;
+use Psr\Http\Client\ClientInterface;
 use Wexample\PhpApi\Common\AbstractApiClient;
 use Wexample\PhpApi\Common\ClientOptions;
+use Wexample\PhpApi\Interface\TransportInterface;
 
 abstract class AbstractApiEntitiesClient extends AbstractApiClient
 {
@@ -17,7 +18,7 @@ abstract class AbstractApiEntitiesClient extends AbstractApiClient
     public function __construct(
         string $baseUrl,
         ?string $apiKey = null,
-        ?ClientInterface $httpClient = null,
+        ClientInterface|TransportInterface|null $httpClient = null,
         array $defaultHeaders = [],
         ?ClientOptions $options = null,
     ) {
