@@ -1,6 +1,6 @@
 # php-api-entity
 
-Version: 3.1.1
+Version: 4.0.0
 
 Client-side entities, repositories and envelope for APIs served by wexample/symfony-api
 
